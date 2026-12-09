@@ -52,4 +52,12 @@ body {
     font-family: 'Tokyo Matcha';
     font-size: 30px;
     font-weight: lighter;
+
+    transition: 1s;
+}
+
+.start-button:hover {
+    transition: 1s;
+    background-color: white;
+    cursor: pointer;
 }
