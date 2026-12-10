@@ -12,13 +12,23 @@
       <source src="assets/sounds/indianjinglebells.mp3" type="audio/mpeg">
     </audio>
 
-    <section class="start">
-        <button class="start-button" onclick="location.href='/game/game.html'">START</button>
+    <section id="start-scherm" class="start scherm actief">
+        <button id="start-btn" class="start-button">START</button>
+    </section>
 
-        
+    <section id="loading-scherm" class="loading scherm">
+        <div id="status">Loading game...</div>
+        <img src="assets/game-img/Food Market app loader.gif" width="300">
+        <div class="progress-container">
+            <div class="progress-bar" id="bar"></div>
+        </div>
+        <p id="percent">0%</p>
+    </section>
 
-
-        
+    <section id="game-scherm" class="game scherm">
+        <div class="terminal">
+            
+        </div>
     </section>
 
     <script src="js/main.js"></script>

@@ -2,31 +2,36 @@
     box-sizing: border-box;
 }
 
-body {
+html, body {
     margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
 }
 
 #bg-muziek {
-  display: none;
-}
-
-@view-transition {
-    navigation: auto;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-    animation-duration: 0.6s;
+    display: none;
 }
 
 @font-face {
-  font-family: 'Tokyo Matcha';
-  src: url('/assets/fonts/Tokyo\ Matcha.otf');
+    font-family: 'Tokyo Matcha';
+    src: url('../assets/fonts/Tokyo Matcha.otf');
 }
 
-.start {
+.scherm {
+    display: none;
     width: 100%;
     height: 100vh;
+}
+
+.scherm.actief {
+    display: block;
+}
+
+.start.actief {
+    display: flex;
+    justify-content: center;
     background-color: #1e293b;
     background-image: url("../assets/menu-img/menu.png");
     background-size: cover;
@@ -34,14 +39,10 @@ body {
     background-repeat: no-repeat;
 }
 
-.start {
-    display: flex;
-    justify-content: center;
-}
-
 .start-button {
     position: absolute;
     bottom: 20%;
+    left: 45%;
 
     width: 150px;
     height: 80px;
@@ -60,4 +61,59 @@ body {
     transition: 1s;
     background-color: white;
     cursor: pointer;
+}
+
+.loading.actief {
+    margin: 0;
+    background-color: #FFFAFC;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: none;
+}
+
+#status, #percent {
+    color: #000;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+}
+
+.progress-container {
+    width: 300px;
+    background-color: #333;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+  
+.progress-bar {
+    width: 0%;
+    height: 10px;
+    background-color: #FF0000;
+    transition: width 0.5s;
+}
+
+.game {
+    background-color: #1e293b;
+    background-image: url("../assets/game-img/toonbank.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.terminal {
+    position: absolute;
+    top: 10%;
+    right: 2%;
+
+    height: 500px;
+    width: 300px;
+
+    border: 2px solid white;
+    border-radius: 30px;
+    background-color: grey;
+    opacity: 0.7;
 }
