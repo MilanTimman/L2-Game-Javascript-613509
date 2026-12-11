@@ -11,8 +11,19 @@ function toonScherm(schermId) {
   document.querySelectorAll('.scherm').forEach(scherm => {
     scherm.classList.remove('actief');
   });
+
   document.getElementById(schermId).classList.add('actief');
+
+  sessionStorage.setItem('actiefScherm', schermId);
 }
+
+window.addEventListener('load', () => {
+  const opgeslagenScherm = sessionStorage.getItem('actiefScherm');
+
+  if (opgeslagenScherm) {
+    toonScherm(opgeslagenScherm);
+  }
+});
 
 startBtn.addEventListener('click', () => {
   toonScherm('loading-scherm');
@@ -21,19 +32,19 @@ startBtn.addEventListener('click', () => {
 
 function startLaden() {
   let progress = 0;
+
   let interval = setInterval(() => {
-    if (progress < 100) {
-      progress += Math.random() * 40;
-      if (progress >= 100) {
-        progress = 100;
-        clearInterval(interval);
-        
-        setTimeout(() => {
-          toonScherm('game-scherm');
-        }, 1000);
-      }
-      document.getElementById('bar').style.width = progress + '%';
-      document.getElementById('percent').innerText = Math.floor(progress) + '%';
+    progress++;
+
+    document.getElementById('bar').style.width = progress + '%';
+    document.getElementById('percent').innerText = progress + '%';
+
+    if (progress >= 100) {
+      clearInterval(interval);
+
+      setTimeout(() => {
+        toonScherm('game-scherm');
+      }, 1000);
     }
-  }, 1500);
+  }, 50);
 }
